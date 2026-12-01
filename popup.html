@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SocialSnap</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div>
+          <h1 class="header-title">SocialSnap</h1>
+        </div>
+      </div>
+    </header>
+
+    <!-- Status Banner -->
+    <div id="status-banner" class="status-banner not-connected">
+      <span class="status-dot"></span>
+      <span id="status-text">Checking connection...</span>
+    </div>
+
+    <!-- Main Actions -->
+    <div class="actions-section">
+      <button id="btn-pick-post" class="action-card" title="Click to interactively select a post on the page">
+        <div class="action-info">
+          <div class="action-title">Select Post on Page</div>
+          <div class="action-desc">Hover & click any post to download its photos</div>
+        </div>
+      </button>
+
+      <button id="btn-lightbox" class="action-card" title="Auto-collect photos from full-screen viewer">
+        <div class="action-info">
+          <div class="action-title">Auto-Collector</div>
+          <div class="action-desc">Auto-step through album in full original quality</div>
+        </div>
+      </button>
+    </div>
+
+    <!-- Settings Box -->
+    <div class="settings-card">
+      <div class="settings-row">
+        <label for="folder-input">Save Subfolder:</label>
+        <input type="text" id="folder-input" placeholder="e.g. FB_Dad_Marathon_2026" />
+      </div>
+      <div class="settings-hint">
+        Files save inside Chrome's <code>Downloads/&lt;Subfolder&gt;/</code> folder.
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div id="progress-container" class="progress-container" style="display: none;">
+      <div class="progress-bar-bg">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+      <div id="progress-status-text" class="progress-status-text">Downloading...</div>
+    </div>
+
+    <!-- Footer Help -->
+    <footer class="app-footer">
+      <span>You can also use the blue camera button floating on Facebook!</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
