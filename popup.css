@@ -1,3 +1,67 @@
+:root {
+  color-scheme: dark light;
+  --font-sans: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bg-app: #18191a;
+  --bg-surface: #242526;
+  --bg-surface-hover: #303133;
+  --bg-banner: #202122;
+  --bg-footer: #1e1f20;
+  --bg-input: #3a3b3c;
+  --bg-progress: #3a3b3c;
+
+  --border-color: #3a3b3c;
+  --border-input: #4e4f50;
+  --border-footer: #2d2e2f;
+
+  --header-bg: #B4FB59;
+  --header-text: #111805;
+  --header-border: #9ee046;
+
+  --text-primary: #e4e6eb;
+  --text-strong: #ffffff;
+  --text-secondary: #b0b3b8;
+  --text-muted: #8a8d91;
+
+  --accent: #B4FB59;
+  --accent-hover: #a3ec44;
+  --accent-text: #B4FB59;
+  --accent-on: #111805;
+  --accent-badge-bg: rgba(180, 251, 89, 0.16);
+  --status-connected: #31a24c;
+  --status-disconnected: #f02849;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-app: #f0f2f5;
+    --bg-surface: #ffffff;
+    --bg-surface-hover: #f2f3f5;
+    --bg-banner: #f7f8fa;
+    --bg-footer: #f7f8fa;
+    --bg-input: #f0f2f5;
+    --bg-progress: #e4e6eb;
+
+    --border-color: #dce0e5;
+    --border-input: #ccd0d5;
+    --border-footer: #e4e6eb;
+
+    --text-primary: #1c1e21;
+    --text-strong: #050505;
+    --text-secondary: #65676b;
+    --text-muted: #65676b;
+
+    --accent: #7ec822;
+    --accent-hover: #a3ec44;
+    --accent-text: #4d8c00;
+    --accent-on: #111805;
+    --accent-badge-bg: rgba(180, 251, 89, 0.25);
+    --status-connected: #31a24c;
+    --status-disconnected: #e41e3f;
+  }
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -6,12 +70,20 @@
 
 body {
   width: 360px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background: #18191a;
-  color: #e4e6eb;
+  font-family: var(--font-sans);
+  background: var(--bg-app);
+  color: var(--text-primary);
   font-size: 13px;
-  line-height: 1.4;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   user-select: none;
+}
+
+button,
+input {
+  font-family: inherit;
 }
 
 .app-container {
@@ -22,8 +94,8 @@ body {
 /* Header */
 .app-header {
   padding: 14px 16px;
-  background: #242526;
-  border-bottom: 1px solid #3a3b3c;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--header-border);
 }
 
 .header-brand {
@@ -41,7 +113,8 @@ body {
 .header-title {
   font-size: 15px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--header-text);
+  letter-spacing: -0.015em;
   line-height: 1.2;
 }
 
@@ -49,8 +122,8 @@ body {
   display: inline-block;
   font-size: 10px;
   font-weight: 600;
-  background: rgba(46, 137, 255, 0.2);
-  color: #2e89ff;
+  background: var(--accent-badge-bg);
+  color: var(--accent-text);
   padding: 1px 6px;
   border-radius: 10px;
   margin-top: 2px;
@@ -60,31 +133,32 @@ body {
 .status-banner {
   padding: 8px 16px;
   font-size: 12px;
+  font-weight: 500;
   display: flex;
   align-items: center;
   gap: 8px;
-  border-bottom: 1px solid #3a3b3c;
-  background: #202122;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-banner);
 }
 
 .status-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #f02849;
+  background: var(--status-disconnected);
   flex-shrink: 0;
 }
 
 .status-banner.connected .status-dot {
-  background: #31a24c;
+  background: var(--status-connected);
 }
 
 .status-banner.connected {
-  color: #e4e6eb;
+  color: var(--text-primary);
 }
 
 .status-banner.not-connected {
-  color: #f02849;
+  color: var(--status-disconnected);
 }
 
 /* Actions Section */
@@ -100,8 +174,8 @@ body {
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
-  background: #242526;
-  border: 1px solid #3a3b3c;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
   border-radius: 10px;
   color: inherit;
   cursor: pointer;
@@ -111,8 +185,8 @@ body {
 }
 
 .action-card:hover {
-  background: #303133;
-  border-color: #1877f2;
+  background: var(--bg-surface-hover);
+  border-color: var(--accent);
   transform: translateY(-1px);
 }
 
@@ -141,21 +215,22 @@ body {
 .action-title {
   font-size: 13px;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--text-strong);
+  letter-spacing: -0.01em;
 }
 
 .action-desc {
-  font-size: 11px;
-  color: #b0b3b8;
-  margin-top: 1px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  margin-top: 2px;
 }
 
 /* Settings Card */
 .settings-card {
   margin: 0 16px 12px;
   padding: 10px 12px;
-  background: #242526;
-  border: 1px solid #3a3b3c;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
 }
 
@@ -168,34 +243,36 @@ body {
 .settings-row label {
   font-size: 11px;
   font-weight: 600;
-  color: #b0b3b8;
+  color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .settings-row input {
   padding: 7px 10px;
-  background: #3a3b3c;
-  border: 1px solid #4e4f50;
+  background: var(--bg-input);
+  border: 1px solid var(--border-input);
   border-radius: 6px;
-  color: #ffffff;
-  font-size: 12px;
+  color: var(--text-strong);
+  font-size: 12.5px;
   outline: none;
+  transition: border-color 0.15s ease;
 }
 
 .settings-row input:focus {
-  border-color: #1877f2;
+  border-color: var(--accent);
 }
 
 .settings-hint {
   font-size: 11px;
-  color: #8a8d91;
+  color: var(--text-muted);
   margin-top: 6px;
 }
 
 .settings-hint code {
-  color: #2e89ff;
-  font-family: monospace;
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
 }
 
 /* Progress */
@@ -206,32 +283,33 @@ body {
 .progress-bar-bg {
   width: 100%;
   height: 6px;
-  background: #3a3b3c;
+  background: var(--bg-progress);
   border-radius: 3px;
   overflow: hidden;
 }
 
 .progress-bar-fill {
   height: 100%;
-  background: #1877f2;
+  background: var(--accent);
   width: 0%;
   transition: width 0.2s ease;
 }
 
 .progress-status-text {
   font-size: 11px;
-  color: #b0b3b8;
+  color: var(--text-secondary);
   margin-top: 6px;
   text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Footer */
 .app-footer {
   padding: 10px 16px;
-  background: #1e1f20;
-  border-top: 1px solid #2d2e2f;
+  background: var(--bg-footer);
+  border-top: 1px solid var(--border-footer);
   font-size: 11px;
-  color: #8a8d91;
+  color: var(--text-muted);
   display: flex;
   align-items: center;
   gap: 6px;

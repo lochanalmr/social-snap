@@ -6,7 +6,7 @@ A lightweight Chrome extension built specifically for downloading multi-photo po
 
 ### Method 1: Select Post on Page (For feed posts with a few photos)
 Use this when you are scrolling through an event page, group, or feed and see a post with photos:
-1. Click the **SocialSnap** icon in your toolbar (or click the floating blue camera button on the bottom right of Facebook).
+1. Click the **SocialSnap** icon in your toolbar (or click the floating green download button on the bottom right of Facebook).
 2. Click **"Select Post on Page"**.
 3. Hover your mouse over the post that contains the photos (the post will highlight with a blue border).
 4. Click the post.

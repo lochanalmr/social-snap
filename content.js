@@ -278,7 +278,7 @@
             hasMoreIndicator
               ? `<div class="fb-tip-box">
                   <strong>More photos available:</strong> Facebook only renders the first few preview thumbnails in the feed.
-                  To get all 10+ photos in full original quality, click one photo to open Facebook's full-screen viewer, then use our <strong>Lightbox Collector</strong>!
+                  To get all 10+ photos in full original quality, click one photo to open Facebook's full-screen viewer, then use our <strong>Auto-Collector</strong>!
                 </div>`
               : ''
           }
@@ -478,7 +478,7 @@
     card.innerHTML = `
       <div class="fb-card-title">
         <span>Auto-Collector</span>
-        <button id="fb-collector-close-btn" style="background:none; border:none; color:#b0b3b8; font-size:16px; cursor:pointer;">✕</button>
+        <button id="fb-collector-close-btn" class="fb-close-icon-btn">✕</button>
       </div>
       <div class="fb-card-stats" id="fb-collector-stats">
         Collected: <strong id="fb-collector-count">${collectedPhotos.size}</strong> photos<br/>
@@ -649,13 +649,13 @@
     menu.innerHTML = `
       <div class="fb-menu-header">
         <span>Facebook Photo Downloader</span>
-        <button id="fb-menu-close" style="background:none; border:none; color:#b0b3b8; cursor:pointer;">✕</button>
+        <button id="fb-menu-close" class="fb-close-icon-btn">✕</button>
       </div>
       <button class="fb-menu-item" id="fb-action-pick-post">
         <strong>Select Post on Page</strong>
       </button>
       <button class="fb-menu-item" id="fb-action-lightbox">
-        <strong>Lightbox Collector</strong>
+        <strong>Auto-Collector</strong>
       </button>
     `;
 
